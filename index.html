@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src https://formsubmit.co; base-uri 'none'; form-action https://formsubmit.co">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Tramante | Sitios web, aplicaciones y juegos en Punta Arenas</title>
-<meta name="description" content="Estudio de Miguel Ángel Pardo en Punta Arenas. Diseño y programo sitios web, aplicaciones y videojuegos para personas, emprendimientos y organizaciones.">
+<title>Tramante | Páginas web, aplicaciones y restauración de fotos en Punta Arenas</title>
+<meta name="description" content="Páginas web sencillas para locales y emprendimientos, aplicaciones prácticas, restauración de fotografías antiguas y digitalización de negativos en Punta Arenas.">
 <link rel="canonical" href="https://tramante.cl/">
 <link rel="alternate" hreflang="es" href="https://tramante.cl/">
 <link rel="alternate" hreflang="en" href="https://tramante.cl/en/">
@@ -17,8 +17,8 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://tramante.cl/">
 <meta property="og:site_name" content="Tramante">
-<meta property="og:title" content="Tramante: sitios web, aplicaciones y juegos">
-<meta property="og:description" content="Estudio de diseño y desarrollo en Punta Arenas, Chile.">
+<meta property="og:title" content="Tramante: páginas web, aplicaciones y fotos antiguas">
+<meta property="og:description" content="Páginas web para locales, aplicaciones prácticas y restauración de fotografías. Punta Arenas, Chile.">
 <meta property="og:image" content="https://tramante.cl/img/compartir.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="img/icono-192.png">
 <link rel="apple-touch-icon" href="img/icono-180.png">
 <link rel="preload" href="fuentes/nunito.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Tramante","url":"https://tramante.cl/","logo":"https://tramante.cl/img/icono-192.png","founder":{"@type":"Person","name":"Miguel Ángel Pardo","url":"https://mapardo.cl/"},"address":{"@type":"PostalAddress","addressLocality":"Punta Arenas","addressRegion":"Magallanes","addressCountry":"CL"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Tramante","url":"https://tramante.cl/","logo":"https://tramante.cl/img/icono-192.png","address":{"@type":"PostalAddress","addressLocality":"Punta Arenas","addressRegion":"Magallanes","addressCountry":"CL"}}</script>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -37,8 +37,8 @@
   <a class="logo" href="./"><img src="img/logo.webp" width="588" height="231" alt="Tramante, inicio"></a>
   <nav aria-label="Principal"><ul class="menu">
     <li><a href="#hacemos">Servicios</a></li>
+    <li><a href="#fotos">Fotos</a></li>
     <li><a href="#trabajos">Trabajos</a></li>
-    <li><a href="#proyectos">Apps</a></li>
     <li><a href="#contacto">Contacto</a></li>
   </ul></nav>
   <a class="idioma" href="en/" hreflang="en" lang="en">English</a>
@@ -48,8 +48,8 @@
 <div class="ancho portada">
   <div>
     <h1>Ideas que<br>toman <span>forma.</span></h1>
-    <p>Diseño y programo sitios web, aplicaciones y videojuegos desde Punta Arenas, para personas, emprendimientos y organizaciones.</p>
-    <div class="acciones"><a class="boton" href="#contacto">Cuéntame tu idea</a><a class="enlace" href="#trabajos">Ver trabajos</a></div>
+    <p>Páginas web sencillas para locales y emprendimientos, aplicaciones prácticas y restauración de fotografías antiguas. Desde Punta Arenas.</p>
+    <div class="acciones"><a class="boton" href="#contacto">Cuéntanos tu idea</a><a class="enlace" href="#trabajos">Ver trabajos</a></div>
   </div>
   <div class="gato">
     <img class="escena" src="img/escena-portada.webp" width="1200" height="900" alt="">
@@ -61,90 +61,123 @@
 </div>
 
 <section class="ancho" id="hacemos" aria-labelledby="t-servicios">
-  <h2 id="t-servicios">De una buena pregunta<br>a algo que puedes usar.</h2>
+  <h2 id="t-servicios">Lo que hacemos</h2>
   <div class="servicios">
     <article class="servicio">
-      <h3>Diseño y desarrollo web</h3>
-      <p>Un sitio que explique bien lo que haces. Ordeno la información, diseño la apariencia y programo las funciones que necesites, para celular y computador.</p>
+      <h3>Páginas web</h3>
+      <p>Una página clara para que te encuentren, vean lo que ofreces y sepan cómo contactarte. Se ve bien en el celular y en el computador.</p>
       <img src="img/gato-web.webp" width="1100" height="1100" loading="lazy" alt="">
     </article>
     <article class="servicio">
-      <h3>Aplicaciones a tu medida</h3>
-      <p>Si una tarea te quita tiempo todas las semanas, podemos crear una herramienta que ordene la información o ahorre pasos.</p>
+      <h3>Aplicaciones prácticas</h3>
+      <p>Herramientas pequeñas para una tarea concreta: calcular costos, ordenar pedidos o dejar de anotar todo en papel.</p>
       <img src="img/gato-apps.webp" width="1100" height="733" loading="lazy" alt="">
     </article>
     <article class="servicio">
-      <h3>Videojuegos y experiencias interactivas</h3>
-      <p>Para contar una historia, enseñar algo o probar una idea jugando, como el Examen de Kenpo del <a href="https://kenpo.mapardo.cl/">Atlas de Kenpo</a>.</p>
-      <img src="img/gato-juegos.webp" width="1100" height="1100" loading="lazy" alt="">
+      <h3>Fotografías y negativos</h3>
+      <p>Restauramos fotos dañadas por los años y pasamos negativos antiguos a imágenes digitales que puedes guardar y compartir.</p>
+      <img src="img/gato-fotos.webp" width="866" height="925" loading="lazy" alt="">
     </article>
   </div>
 </section>
 
-<section class="trabajos" id="trabajos" aria-labelledby="t-trabajos"><div class="ancho">
-  <h2 id="t-trabajos">Sitios que ya puedes visitar</h2>
-  <p>Son proyectos míos, publicados y en uso. Cada uno tiene su propia apariencia porque cada uno habla de algo distinto.</p>
-  <ul class="sitios" role="list">
-    <li><a href="https://clickeducativo.cl/" aria-labelledby="s1"><img src="img/sitio-click.webp" width="1120" height="700" loading="lazy" alt="Portada de Click Educativo, azul, con un robot en un mundo de juego"><h3 id="s1">Click Educativo</h3><p>Clases online en vivo para que niños y niñas creen sus propios videojuegos.</p></a></li>
-    <li><a href="https://atlas.mapardo.cl/" aria-labelledby="s2"><img src="img/sitio-atlas.webp" width="1120" height="700" loading="lazy" alt="Portada de Atlas sonoro, oscura, con un buscador de artistas"><h3 id="s2">Atlas sonoro</h3><p>Un mapa para seguir el hilo entre géneros, artistas y canciones.</p></a></li>
-    <li><a href="https://kenpo.mapardo.cl/" aria-labelledby="s3"><img src="img/sitio-kenpo.webp" width="1120" height="700" loading="lazy" alt="Portada del Atlas de Kenpo Karate, con las técnicas ordenadas por cinturón"><h3 id="s3">Atlas de Kenpo</h3><p>156 técnicas ordenadas por cinturón, con animaciones para repasarlas.</p></a></li>
-    <li><a href="https://mapardo.cl/" aria-labelledby="s4"><img src="img/sitio-mapardo.webp" width="1120" height="700" loading="lazy" alt="Portada de mapardo.cl, con una ilustración de Miguel Ángel junto a un faro"><h3 id="s4">mapardo.cl</h3><p>Mi página personal, con proyectos, trayectoria y blog.</p></a></li>
-  </ul>
+<section class="ancho locales" aria-labelledby="t-locales">
+  <img src="img/escena-estudio.webp" width="1200" height="900" loading="lazy" alt="Ilustración de una mesa de trabajo con un computador, una libreta y un carrete de hilo cobre, junto a una ventana que da al Estrecho de Magallanes">
+  <div>
+    <h2 id="t-locales">Una página del tamaño de tu negocio</h2>
+    <p>Un café, una peluquería o un taller no necesitan un sitio enorme. Partimos por lo que tus clientes preguntan todos los días.</p>
+    <dl>
+      <div><dt>Página esencial</dt><dd>Qué haces, dónde estás, tus horarios y un botón para escribirte.</dd></div>
+      <div><dt>Carta con código QR</dt><dd>Tus productos y precios en el celular de cada cliente, sin descargar nada.</dd></div>
+      <div><dt>Catálogo</dt><dd>Fotos y descripciones ordenadas, con consulta directa por cada producto.</dd></div>
+    </dl>
+    <p>Si necesitas reservas, pagos en línea o algo más complejo, también lo vemos. Eso se cotiza aparte, y siempre sabrás el precio antes de empezar.</p>
+  </div>
+</section>
+
+<section class="fotos" id="fotos" aria-labelledby="t-fotos"><div class="ancho">
+  <div class="arreglo">
+    <div>
+      <h2 id="t-fotos">Esa foto todavía tiene arreglo</h2>
+      <p>Reparamos rayas, manchas, dobleces y colores apagados, cuidando que cada persona siga siendo ella misma. Si falta una parte que no se puede recuperar, te lo decimos antes.</p>
+      <a class="boton" href="#contacto" data-tema="2">Consultar por mis fotos</a>
+    </div>
+    <figure>
+      <div class="comparar">
+        <img src="img/foto-despues.webp" width="1200" height="800" loading="lazy" alt="La misma fotografía de muestra restaurada: tres adultos frente a una casa de zinc">
+        <img class="antes" src="img/foto-antes.webp" width="1200" height="800" loading="lazy" alt="Fotografía de muestra dañada, con rayas, manchas y un doblez">
+        <span class="marca izq" aria-hidden="true">Antes</span><span class="marca der" aria-hidden="true">Después</span>
+        <span class="linea" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar la foto antes y después de restaurarla">
+      </div>
+      <figcaption>Imagen de muestra creada para esta página. Las fotos de clientes son privadas y no se publican sin su permiso.</figcaption>
+    </figure>
+  </div>
+  <div class="negativos">
+    <div class="tira">
+      <img src="img/negativo-1.webp" width="600" height="400" loading="lazy" alt="Negativo de muestra: dos pescadores junto a un bote">
+      <img src="img/negativo-2.webp" width="600" height="400" loading="lazy" alt="Negativo de muestra: tres adultos frente a una casa">
+      <img src="img/negativo-3.webp" width="600" height="400" loading="lazy" alt="Negativo de muestra: una calle nevada con un auto antiguo">
+    </div>
+    <div class="texto">
+      <h3>¿Tienes negativos guardados?</h3>
+      <p>Pasamos negativos ya revelados a fotos digitales. Cuéntanos cuántos tienes y de qué tamaño son, y te decimos cómo hacerlo.</p>
+      <button class="boton" type="button" id="revelar" aria-pressed="false" data-otro="Ver el negativo" hidden>Ver en positivo</button>
+    </div>
+  </div>
 </div></section>
 
-<section class="apps" id="proyectos" aria-labelledby="t-apps"><div class="ancho">
-  <h2 id="t-apps">Dos apps gratis para escuchar mejor</h2>
-  <p>Nacieron de algo que quería resolver en mi propio teléfono Android. Las dejé disponibles para todos, con el código abierto.</p>
-  <div class="apps-dos">
-    <article class="app">
-      <div class="texto">
-        <div class="intro"><img class="icono" src="musica-hd-icon.svg" width="56" height="56" alt=""><h3>Música HD</h3><p>Reproduce la música guardada en tu teléfono, sin pausas entre una canción y otra.</p></div>
-        <ul><li>Lee archivos FLAC y MP3, también desde una tarjeta microSD.</li><li>Muestra las letras sincronizadas, incluso sin conexión una vez guardadas.</li><li>Trae un ecualizador de 10 bandas con perfiles por audífono.</li></ul>
-      </div>
-      <img class="captura" src="musica-hd-captura.webp" width="480" height="880" loading="lazy" alt="Pantalla de Música HD con la portada de un disco y los controles">
-      <div class="acciones"><a class="boton" href="https://github.com/mapardopuq/musica-hd/releases/latest/download/Musica-HD.apk">Descargar Música HD</a><a class="enlace" href="https://github.com/mapardopuq/musica-hd" aria-label="Ver el código de Música HD en GitHub">Ver el código</a></div>
-    </article>
-    <article class="app">
-      <div class="texto">
-        <div class="intro"><img class="icono" src="eq-ult-icon.svg" width="56" height="56" alt=""><h3>EQ ULT</h3><p>Ajusta graves, medios y agudos en las aplicaciones de música y video compatibles.</p></div>
-        <ul><li>Tiene 9 bandas y 12 perfiles listos para usar.</li><li>Guarda un ajuste distinto para cada audífono.</li><li>Corrige el sonido de muchos modelos con las mediciones de AutoEq.</li></ul>
-      </div>
-      <img class="captura" src="eq-ult-captura.webp" width="480" height="880" loading="lazy" alt="Pantalla de EQ ULT con las bandas del ecualizador">
-      <div class="acciones"><a class="boton" href="https://github.com/mapardopuq/eq-ult/releases/latest/download/EQ-ULT.apk">Descargar EQ ULT</a><a class="enlace" href="https://github.com/mapardopuq/eq-ult" aria-label="Ver el código de EQ ULT en GitHub">Ver el código</a></div>
-    </article>
-  </div>
-  <p class="nota">Necesitas Android 9 o superior. Abre el archivo descargado en tu teléfono para instalar la app. <a href="https://atlas.mapardo.cl/#apps">Cómo nacieron estas apps</a></p>
+<section class="trabajos" id="trabajos" aria-labelledby="t-trabajos"><div class="ancho">
+  <h2 id="t-trabajos">Algunos trabajos</h2>
+  <p>Una herramienta para un negocio y tres sitios que puedes visitar.</p>
+  <ul class="sitios" role="list">
+    <li><img src="img/sitio-tragos.webp" width="1120" height="700" loading="lazy" alt="Pantalla de la calculadora con un mojito y la ganancia por vaso"><h3 id="s1">Calculadora para coctelería</h3><p>Muestra cuánto cuesta preparar cada trago, a cuánto venderlo y cuánto comprar. Es una app para Android.</p></li>
+    <li><a href="https://clickeducativo.cl/" aria-labelledby="s2"><img src="img/sitio-click.webp" width="1120" height="700" loading="lazy" alt="Portada de Click Educativo, azul, con un robot en un mundo de juego"><h3 id="s2">Click Educativo</h3><p>El sitio de una academia de clases en línea para niños y niñas.</p></a></li>
+    <li><a href="https://kenpo.mapardo.cl/" aria-labelledby="s3"><img src="img/sitio-kenpo.webp" width="1120" height="700" loading="lazy" alt="Portada del Atlas de Kenpo Karate, con las técnicas ordenadas por cinturón"><h3 id="s3">Atlas de Kenpo</h3><p>156 técnicas ordenadas por cinturón, con animaciones y un juego.</p></a></li>
+    <li><a href="https://atlas.mapardo.cl/" aria-labelledby="s4"><img src="img/sitio-atlas.webp" width="1120" height="700" loading="lazy" alt="Portada de Atlas sonoro, oscura, con un buscador de artistas"><h3 id="s4">Atlas sonoro</h3><p>Un mapa para recorrer géneros, artistas y canciones.</p></a></li>
+  </ul>
+  <p class="nota">También hicimos dos apps gratuitas para Android: <a href="https://github.com/mapardopuq/musica-hd">Música HD</a>, un reproductor, y <a href="https://github.com/mapardopuq/eq-ult">EQ ULT</a>, un ecualizador.</p>
 </div></section>
 
 <section class="proceso" aria-labelledby="t-proceso"><div class="ancho">
   <h2 id="t-proceso">Crear. Probar. Dar otra vuelta.</h2>
   <ol class="pasos" role="list">
-    <li><svg class="vuelta" viewBox="0 0 90 52" aria-hidden="true"><path d="M0 46C34 46 62 36 62 19C62 2 30 2 30 19C30 36 58 46 90 46"/></svg><h3>Conversamos</h3><p>Me cuentas qué necesitas, para quién es y qué te gustaría que pasara.</p></li>
-    <li><svg class="vuelta" viewBox="0 0 90 52" aria-hidden="true"><path d="M0 46C34 46 62 36 62 19C62 2 30 2 30 19C30 36 58 46 90 46"/></svg><h3>Pruebas una primera versión</h3><p>La ves funcionando pronto, cuando todavía es fácil cambiar de rumbo.</p></li>
-    <li><svg class="vuelta" viewBox="0 0 90 52" aria-hidden="true"><path d="M0 46C34 46 62 36 62 19C62 2 30 2 30 19C30 36 58 46 90 46"/></svg><h3>Desarrollo tu proyecto</h3><p>Programo lo que acordamos y cuido los detalles de la apariencia.</p></li>
-    <li><svg class="vuelta" viewBox="0 0 90 52" aria-hidden="true"><path d="M0 46C34 46 62 36 62 19C62 2 30 2 30 19C30 36 58 46 90 46"/></svg><h3>Lo revisamos y publicamos</h3><p>Comprobamos que todo funcione, ajustamos lo que falte y se publica.</p></li>
+    <li><svg class="vuelta" viewBox="0 0 90 52" aria-hidden="true"><path d="M0 46C34 46 62 36 62 19C62 2 30 2 30 19C30 36 58 46 90 46"/></svg><h3>Conversamos</h3><p>Nos cuentas qué necesitas y para quién es.</p></li>
+    <li><svg class="vuelta" viewBox="0 0 90 52" aria-hidden="true"><path d="M0 46C34 46 62 36 62 19C62 2 30 2 30 19C30 36 58 46 90 46"/></svg><h3>Te damos un precio</h3><p>Dejamos por escrito qué incluye y cuánto cuesta.</p></li>
+    <li><svg class="vuelta" viewBox="0 0 90 52" aria-hidden="true"><path d="M0 46C34 46 62 36 62 19C62 2 30 2 30 19C30 36 58 46 90 46"/></svg><h3>Lo ves y lo pruebas</h3><p>Te mostramos un avance y corregimos lo que haga falta.</p></li>
+    <li><svg class="vuelta" viewBox="0 0 90 52" aria-hidden="true"><path d="M0 46C34 46 62 36 62 19C62 2 30 2 30 19C30 36 58 46 90 46"/></svg><h3>Queda listo</h3><p>Publicamos tu página o te entregamos tu aplicación o tus fotos.</p></li>
   </ol>
 </div></section>
-
-<section class="ancho estudio" id="estudio" aria-labelledby="t-estudio">
-  <img src="img/escena-estudio.webp" width="1200" height="900" loading="lazy" alt="Ilustración de una mesa de trabajo con un computador, una libreta y un carrete de hilo cobre, junto a una ventana que da al Estrecho de Magallanes">
-  <div>
-    <h2 id="t-estudio">Una mirada curiosa. Muchas posibilidades.</h2>
-    <p>Soy Miguel Ángel Pardo, profesor y creador. Trabajo de forma independiente desde Punta Arenas, así que durante todo el proyecto conversas directamente conmigo.</p>
-    <p>Me interesan la tecnología, el arte y las formas de aprender. Tramante reúne esas tres cosas: entender cómo funciona algo e imaginar qué más se puede hacer con eso.</p>
-  </div>
-</section>
 
 <section class="ancho" id="contacto" aria-labelledby="t-contacto"><div class="contacto">
   <img class="fondo" src="img/escena-contacto.webp" width="1500" height="1000" loading="lazy" alt="">
   <div class="texto">
     <h2 id="t-contacto">Las buenas ideas empiezan conversando.</h2>
-    <p>Cuéntame qué quieres hacer, a quién le serviría o qué tarea te gustaría simplificar. No necesitas tenerlo todo resuelto para escribir.</p>
-    <a class="boton" href="https://mapardo.cl/#contacto">Escribir en mapardo.cl</a>
+    <p>Cuéntanos qué tienes en mente. No necesitas tenerlo todo resuelto.</p>
+    <form id="formulario" action="https://formsubmit.co/5c151bd8d40243c734d809d1bd3f49e9" method="post" data-enviando="Enviando…" data-mal="No se pudo enviar. Inténtalo de nuevo en unos minutos." data-falta="Completa tu nombre, un correo válido y tu mensaje.">
+      <input type="hidden" name="_subject" value="Nuevo mensaje desde tramante.cl"><input type="hidden" name="_template" value="table">
+      <fieldset><legend>¿Qué necesitas?</legend>
+        <label><input type="radio" name="Tema" value="Página web" checked><span>Página web</span></label>
+        <label><input type="radio" name="Tema" value="Aplicación"><span>Aplicación</span></label>
+        <label><input type="radio" name="Tema" value="Fotos o negativos"><span>Fotos o negativos</span></label>
+        <label><input type="radio" name="Tema" value="Otra cosa"><span>Otra cosa</span></label>
+      </fieldset>
+      <div class="dos">
+        <label>Tu nombre<input name="Nombre" autocomplete="name" maxlength="100" required></label>
+        <label>Tu correo<input name="email" type="email" autocomplete="email" maxlength="150" required></label>
+      </div>
+      <label>Cuéntanos un poco<textarea name="Mensaje" rows="4" maxlength="4000" required></textarea></label>
+      <input class="trampa" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="aviso" role="alert" hidden></p>
+      <button class="boton" type="submit">Enviar mensaje</button>
+      <p class="chico">Usamos tus datos solo para responderte. El mensaje se envía mediante FormSubmit.</p>
+    </form>
+    <p class="listo" role="status" tabindex="-1" hidden>Recibimos tu mensaje. Te responderemos al correo que escribiste.</p>
   </div>
   <img class="saluda" src="img/gato-saluda.webp" width="1100" height="1100" loading="lazy" alt="El gato de Tramante levanta una pata para saludar">
 </div></section>
 </main>
-<footer><div class="ancho"><span><strong>Tramante.</strong> Diseño web, software y videojuegos.</span><span>Punta Arenas, Chile, 2026</span></div></footer>
+<footer><div class="ancho"><span><strong>Tramante.</strong> Páginas web, aplicaciones y fotografías antiguas.</span><span>Punta Arenas, Chile, 2026</span></div></footer>
+<script src="sitio.js"></script>
 </body>
 </html>
