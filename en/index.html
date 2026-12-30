@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src https://formsubmit.co; base-uri 'none'; form-action https://formsubmit.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src https://formsubmit.co; base-uri 'none'; form-action https://formsubmit.co">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Tramante | Websites, apps and photo restoration in Punta Arenas, Chile</title>
 <meta name="description" content="Simple websites for shops and small businesses, practical apps, restoration of old photographs and digitization of negatives in Punta Arenas, Chile.">
@@ -53,10 +53,11 @@
   </div>
   <div class="gato">
     <img class="escena" src="../img/escena-portada.webp" width="1200" height="900" alt="">
-    <div class="figura">
+    <div class="figura vivo" data-vivo="hilo">
       <img src="../img/gato-hilo.webp" width="1100" height="825" alt="Tramante’s black cat plays with a copper thread in front of the Punta Arenas coast" fetchpriority="high">
       <svg viewBox="0 0 1600 825" aria-hidden="true"><path pathLength="1" d="M0 680.500C70 664 130 662 210 676S400 716 560 700S900 640 1600 690"/></svg>
     </div>
+    <button class="pausa" type="button" aria-label="Pause animations" data-otro="Resume animations" hidden></button>
   </div>
 </div>
 
@@ -66,17 +67,17 @@
     <article class="servicio">
       <h3>Websites</h3>
       <p>A clear page where people can find you, see what you offer and know how to reach you. It looks good on phones and computers.</p>
-      <img src="../img/gato-web.webp" width="1100" height="1100" loading="lazy" alt="">
+      <div class="vivo" data-vivo="web"><img src="../img/gato-web.webp" width="1100" height="1100" loading="lazy" alt=""></div>
     </article>
     <article class="servicio">
       <h3>Practical apps</h3>
       <p>Small tools for one specific task: working out costs, organizing orders or no longer writing everything on paper.</p>
-      <img src="../img/gato-apps.webp" width="1100" height="733" loading="lazy" alt="">
+      <div class="vivo" data-vivo="apps"><img src="../img/gato-apps.webp" width="1100" height="733" loading="lazy" alt=""></div>
     </article>
     <article class="servicio">
       <h3>Photographs and negatives</h3>
       <p>We restore photos damaged by the years and turn old negatives into digital images you can keep and share.</p>
-      <img src="../img/gato-fotos.webp" width="866" height="925" loading="lazy" alt="">
+      <div class="vivo" data-vivo="fotos"><img src="../img/gato-fotos.webp" width="866" height="925" loading="lazy" alt=""></div>
     </article>
   </div>
 </section>
