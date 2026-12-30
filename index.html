@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Tramante | Sitios web, aplicaciones y juegos en Punta Arenas</title>
 <meta name="description" content="Estudio de Miguel Ángel Pardo en Punta Arenas. Diseño y programo sitios web, aplicaciones y videojuegos para personas, emprendimientos y organizaciones.">
 <link rel="canonical" href="https://tramante.cl/">
@@ -36,7 +38,8 @@ a{color:inherit;text-underline-offset:5px;text-decoration-thickness:2px}
 a:focus-visible{outline:3px solid var(--hilo);outline-offset:5px;border-radius:4px}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}
 h1,h2,h3{line-height:1.1;letter-spacing:-.022em;text-wrap:balance}
-h1{font-size:clamp(39px,5.3vw,70px);font-weight:900;line-height:1.03;letter-spacing:-.032em}
+h1{font-size:clamp(50px,6.7vw,88px);font-weight:900;line-height:1.02;letter-spacing:-.032em}
+h1 span{color:#a64f2c}
 h2{font-size:clamp(31px,3.7vw,48px);font-weight:850}
 h3{font-size:clamp(23px,2vw,28px);font-weight:800}
 p{text-wrap:pretty;max-width:60ch}
@@ -60,19 +63,21 @@ p{text-wrap:pretty;max-width:60ch}
 .portada p{margin-top:26px;font-size:20px;color:var(--gris);max-width:33em}
 .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:34px}
 .gato{position:relative}
-.gato img{width:100%}
-.gato svg{position:absolute;left:100%;top:0;height:100%;width:auto;max-width:none;aspect-ratio:1600/825;overflow:visible;margin-left:-1px}
+.escena{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:50%}
+.figura{position:absolute;left:12%;width:76%;bottom:7%}
+.figura img{width:100%}
+.figura svg{position:absolute;left:100%;top:0;height:100%;width:auto;max-width:none;aspect-ratio:1600/825;overflow:visible;margin-left:-1px}
 .gato path,.vuelta path{fill:none;stroke:var(--hilo);stroke-linecap:round}
 .gato path{stroke-width:10;stroke-dasharray:1;animation:hilo 1.6s .25s ease-out backwards}
 @keyframes hilo{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 
 /* Servicios */
-.servicio-web{display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:clamp(24px,6vw,90px);margin-top:12px}
-.servicio-web img{width:min(100%,430px);margin:auto}
-.servicio-web h3{font-size:clamp(27px,2.9vw,38px)}
-.servicio p{margin-top:14px;color:var(--gris)}
-.servicios-dos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);margin-top:56px;padding-top:56px;border-top:2px solid var(--tostada)}
-.servicios-dos .servicio{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:start}
+.servicios{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px}
+.servicio{display:flex;flex-direction:column;background:#ebe4d5;border-radius:20px;padding:32px 28px 26px}
+.servicio:nth-child(2){background:#eedfd4}
+.servicio:nth-child(3){background:#e3e6d8}
+.servicio p{margin:14px 0 26px;color:var(--gris)}
+.servicio img{width:auto;height:240px;object-fit:contain;margin:auto auto 0}
 
 /* Trabajos */
 .trabajos{padding-block:var(--aire)}
@@ -87,14 +92,14 @@ p{text-wrap:pretty;max-width:60ch}
 /* Aplicaciones */
 .apps{background:var(--tinta);color:var(--crema);padding-block:var(--aire)}
 .apps .ancho>p{margin-top:16px;color:#d3cec2}
-.apps-dos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,110px);margin-top:56px}
-.app{display:grid;grid-template-columns:1fr 178px;gap:28px;align-items:start}
+.apps-dos{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:46px}
+.app{display:grid;grid-template-columns:1fr 168px;gap:28px;align-items:start;align-content:space-between;background:#303137;border:1px solid #4b4c54;border-radius:20px;padding:34px 32px}
 .app .icono{width:56px;margin-bottom:18px}
 .app p{margin-top:12px;color:#e4dfd3}
 .app ul{margin-top:18px;padding-left:1.1em;font-size:16px;line-height:1.5;color:#d3cec2}
 .app li+li{margin-top:7px}
 .app li::marker{color:var(--hilo)}
-.app .captura{border-radius:16px;border:1px solid #55565e;width:178px}
+.app .captura{border-radius:14px;border:1px solid #55565e;width:168px}
 .app .acciones{grid-column:1/-1;margin-top:0}
 .apps .boton{background:var(--crema);color:var(--tinta)}
 .apps .boton:hover{background:#fff}
@@ -112,23 +117,26 @@ p{text-wrap:pretty;max-width:60ch}
 .pasos p{margin-top:12px;color:var(--gris);font-size:17px}
 
 /* Estudio */
-.estudio{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,6vw,90px);padding-bottom:var(--aire)}
-.estudio p+p{margin-top:18px}
+.estudio{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(28px,5vw,72px);padding-bottom:var(--aire)}
+.estudio img{width:100%;border-radius:20px}
+.estudio p{margin-top:20px}
 
 /* Contacto */
-.contacto{background:var(--tostada)}
-.contacto .ancho{display:grid;grid-template-columns:1fr 330px;align-items:end;gap:40px}
-.contacto .texto{padding-block:clamp(56px,8vw,104px)}
-.contacto p{margin-top:18px;font-size:20px}
-.contacto .boton{margin-top:30px}
-.contacto img{width:330px;margin-bottom:-26px}
-footer{background:var(--tostada);border-top:2px solid var(--tinta)}
+.contacto{position:relative;overflow:hidden;background:var(--tostada);border-radius:22px;display:grid;grid-template-columns:1fr 330px;align-items:end;gap:30px;margin-bottom:70px;padding:0 5%;isolation:isolate}
+.contacto .fondo{position:absolute;right:0;bottom:0;width:auto;max-width:none;height:100%;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 48%);mask-image:linear-gradient(90deg,transparent,#000 48%)}
+.contacto .texto{padding-block:clamp(44px,6vw,76px);max-width:520px}
+.contacto p{margin-top:18px}
+.contacto .boton{margin-top:28px}
+.contacto .saluda{width:330px;margin-bottom:-6px}
+footer{border-top:2px solid var(--tostada)}
 footer .ancho{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;padding-block:26px;font-size:16px}
 
 @media(max-width:1060px){
-  .apps-dos{grid-template-columns:1fr;gap:72px}
-  .servicios-dos .servicio{grid-template-columns:1fr;gap:14px}
-  .servicios-dos img{width:150px}
+  .apps-dos{grid-template-columns:1fr}
+  .servicios{grid-template-columns:1fr}
+  .servicio{display:grid;grid-template-columns:1fr 240px;grid-template-rows:auto 1fr;column-gap:28px;padding-bottom:32px}
+  .servicio p{margin-bottom:0}
+  .servicio img{grid-column:2;grid-row:1/3;width:100%;height:200px;margin:auto}
 }
 @media(max-width:760px){
   body{font-size:17px}
@@ -139,13 +147,12 @@ footer .ancho{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 
   .portada{grid-template-columns:1fr;padding-top:26px;gap:18px}
   .portada p{font-size:18px;margin-top:20px}
   .acciones{margin-top:26px}
-  .gato{width:88%}
-  .servicio-web{grid-template-columns:1fr;gap:14px;margin-top:8px}
-  .servicio-web img{width:230px;margin:0}
-  .servicios-dos{grid-template-columns:1fr;gap:40px;margin-top:40px;padding-top:40px}
+  .servicio{display:flex;padding:28px 24px 22px}
+  .servicio p{margin-bottom:22px}
+  .servicio img{width:auto;height:210px;margin:0 auto}
   .sitios{grid-template-columns:1fr;gap:42px;margin-top:34px}
-  .app{grid-template-columns:1fr 112px;gap:22px 18px}
-  .app .captura{width:112px;border-radius:11px}
+  .app{grid-template-columns:1fr 104px;gap:22px 16px;padding:26px 20px}
+  .app .captura{width:104px;border-radius:11px}
   .app ul{grid-column:1/-1;margin-top:0}
   .app .texto{display:contents}
   .app .acciones{flex-direction:column;align-items:flex-start;gap:6px}
@@ -157,11 +164,11 @@ footer .ancho{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 
   .pasos li::after,.pasos li:last-child::after{left:0;right:auto;top:88px;bottom:-2px;width:4px;height:auto}
   .pasos li:last-child::after{bottom:0;border-radius:0 0 4px 4px}
   .pasos li:first-child::before{display:none}
-  .estudio{grid-template-columns:1fr;gap:20px}
-  .contacto .ancho{grid-template-columns:1fr;gap:0}
-  .contacto .texto{padding-bottom:10px}
-  .contacto p{font-size:18px}
-  .contacto img{width:230px;margin:0 0 -18px auto}
+  .estudio{grid-template-columns:1fr}
+  .contacto{grid-template-columns:1fr;gap:0;padding:0 24px;margin-bottom:44px}
+  .contacto .fondo{width:100%;height:300px;object-fit:cover;object-position:right bottom;-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
+  .contacto .texto{padding-bottom:26px}
+  .contacto .saluda{width:230px;margin:0 0 -4px auto}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gato path{animation:none}*{transition:none!important}}
 </style>
@@ -181,34 +188,36 @@ footer .ancho{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 
 <main id="inicio">
 <div class="ancho portada">
   <div>
-    <h1>Sitios web, aplicaciones y juegos hechos en Punta Arenas</h1>
-    <p>Soy Miguel Ángel Pardo y Tramante es mi estudio. Diseño y programo sitios para mostrar lo que haces, aplicaciones que ahorran trabajo y juegos para explorar.</p>
+    <h1>Ideas que<br>toman <span>forma.</span></h1>
+    <p>Diseño y programo sitios web, aplicaciones y videojuegos desde Punta Arenas, para personas, emprendimientos y organizaciones.</p>
     <div class="acciones"><a class="boton" href="#contacto">Cuéntame tu idea</a><a class="enlace" href="#trabajos">Ver trabajos</a></div>
   </div>
   <div class="gato">
-    <img src="img/gato-hilo.webp" width="1100" height="825" alt="El gato negro de Tramante juega con un hilo color cobre" fetchpriority="high">
-    <svg viewBox="0 0 1600 825" aria-hidden="true"><path pathLength="1" d="M0 680.500C70 664 130 662 210 676S400 716 560 700S900 640 1600 690"/></svg>
+    <img class="escena" src="img/escena-portada.webp" width="1200" height="900" alt="">
+    <div class="figura">
+      <img src="img/gato-hilo.webp" width="1100" height="825" alt="El gato negro de Tramante juega con un hilo color cobre frente a la costa de Punta Arenas" fetchpriority="high">
+      <svg viewBox="0 0 1600 825" aria-hidden="true"><path pathLength="1" d="M0 680.500C70 664 130 662 210 676S400 716 560 700S900 640 1600 690"/></svg>
+    </div>
   </div>
 </div>
 
 <section class="ancho" id="hacemos" aria-labelledby="t-servicios">
-  <h2 id="t-servicios">En qué te puedo ayudar</h2>
-  <article class="servicio servicio-web">
-    <img src="img/gato-web.webp" width="1100" height="1100" loading="lazy" alt="">
-    <div>
-      <h3>Un sitio web que explique bien lo que haces</h3>
-      <p>Para profesionales, emprendimientos y organizaciones. Ordeno la información, diseño la apariencia y programo las funciones que necesites, para que se use igual de bien en el celular y en el computador.</p>
-      <p>Puede ser una página de presentación o un sitio más completo, según lo que quieras lograr.</p>
-    </div>
-  </article>
-  <div class="servicios-dos">
+  <h2 id="t-servicios">De una buena pregunta<br>a algo que puedes usar.</h2>
+  <div class="servicios">
     <article class="servicio">
-      <img src="img/gato-apps.webp" width="1100" height="733" loading="lazy" alt="">
-      <div><h3>Una aplicación a tu medida</h3><p>Si una tarea te quita tiempo todas las semanas, podemos crear una herramienta que ordene la información o ahorre pasos.</p></div>
+      <h3>Diseño y desarrollo web</h3>
+      <p>Un sitio que explique bien lo que haces. Ordeno la información, diseño la apariencia y programo las funciones que necesites, para celular y computador.</p>
+      <img src="img/gato-web.webp" width="1100" height="1100" loading="lazy" alt="">
     </article>
     <article class="servicio">
+      <h3>Aplicaciones a tu medida</h3>
+      <p>Si una tarea te quita tiempo todas las semanas, podemos crear una herramienta que ordene la información o ahorre pasos.</p>
+      <img src="img/gato-apps.webp" width="1100" height="733" loading="lazy" alt="">
+    </article>
+    <article class="servicio">
+      <h3>Videojuegos y experiencias interactivas</h3>
+      <p>Para contar una historia, enseñar algo o probar una idea jugando, como el Examen de Kenpo del <a href="https://kenpo.mapardo.cl/">Atlas de Kenpo</a>.</p>
       <img src="img/gato-juegos.webp" width="1100" height="1100" loading="lazy" alt="">
-      <div><h3>Un juego o una experiencia interactiva</h3><p>Para contar una historia, enseñar algo o probar una idea jugando. El Examen de Kenpo, dentro del <a href="https://kenpo.mapardo.cl/">Atlas de Kenpo</a>, es uno de ellos.</p></div>
     </article>
   </div>
 </section>
@@ -249,7 +258,7 @@ footer .ancho{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 
 </div></section>
 
 <section class="proceso" aria-labelledby="t-proceso"><div class="ancho">
-  <h2 id="t-proceso">Cómo trabajamos</h2>
+  <h2 id="t-proceso">Crear. Probar. Dar otra vuelta.</h2>
   <ol class="pasos" role="list">
     <li><svg class="vuelta" viewBox="0 0 90 52" aria-hidden="true"><path d="M0 46C34 46 62 36 62 19C62 2 30 2 30 19C30 36 58 46 90 46"/></svg><h3>Conversamos</h3><p>Me cuentas qué necesitas, para quién es y qué te gustaría que pasara.</p></li>
     <li><svg class="vuelta" viewBox="0 0 90 52" aria-hidden="true"><path d="M0 46C34 46 62 36 62 19C62 2 30 2 30 19C30 36 58 46 90 46"/></svg><h3>Pruebas una primera versión</h3><p>La ves funcionando pronto, cuando todavía es fácil cambiar de rumbo.</p></li>
@@ -259,22 +268,24 @@ footer .ancho{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 
 </div></section>
 
 <section class="ancho estudio" id="estudio" aria-labelledby="t-estudio">
-  <h2 id="t-estudio">Quién está detrás</h2>
+  <img src="img/escena-estudio.webp" width="1200" height="900" loading="lazy" alt="Ilustración de una mesa de trabajo con un computador, una libreta y un carrete de hilo cobre, junto a una ventana que da al Estrecho de Magallanes">
   <div>
+    <h2 id="t-estudio">Una mirada curiosa. Muchas posibilidades.</h2>
     <p>Soy Miguel Ángel Pardo, profesor y creador. Trabajo de forma independiente desde Punta Arenas, así que durante todo el proyecto conversas directamente conmigo.</p>
     <p>Me interesan la tecnología, el arte y las formas de aprender. Tramante reúne esas tres cosas: entender cómo funciona algo e imaginar qué más se puede hacer con eso.</p>
   </div>
 </section>
 
-<section class="contacto" id="contacto" aria-labelledby="t-contacto"><div class="ancho">
+<section class="ancho" id="contacto" aria-labelledby="t-contacto"><div class="contacto">
+  <img class="fondo" src="img/escena-contacto.webp" width="1500" height="1000" loading="lazy" alt="">
   <div class="texto">
-    <h2 id="t-contacto">Cuéntame qué tienes en mente</h2>
-    <p>Dime qué quieres hacer, a quién le serviría o qué tarea te gustaría simplificar. No necesitas tenerlo todo resuelto para escribir.</p>
+    <h2 id="t-contacto">Las buenas ideas empiezan conversando.</h2>
+    <p>Cuéntame qué quieres hacer, a quién le serviría o qué tarea te gustaría simplificar. No necesitas tenerlo todo resuelto para escribir.</p>
     <a class="boton" href="https://mapardo.cl/#contacto">Escribir en mapardo.cl</a>
   </div>
-  <img src="img/gato-saluda.webp" width="1100" height="1100" loading="lazy" alt="El gato de Tramante levanta una pata para saludar">
+  <img class="saluda" src="img/gato-saluda.webp" width="1100" height="1100" loading="lazy" alt="El gato de Tramante levanta una pata para saludar">
 </div></section>
 </main>
-<footer><div class="ancho"><span><strong>Tramante.</strong> Ideas que toman forma.</span><span>Punta Arenas, Chile, 2026</span></div></footer>
+<footer><div class="ancho"><span><strong>Tramante.</strong> Diseño web, software y videojuegos.</span><span>Punta Arenas, Chile, 2026</span></div></footer>
 </body>
 </html>
