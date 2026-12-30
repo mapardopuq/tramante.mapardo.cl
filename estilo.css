@@ -51,9 +51,6 @@ p{text-wrap:pretty;max-width:60ch}
 .vivo .mueve{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;max-width:none;opacity:0;pointer-events:none}
 .vivo.anda .mueve{opacity:1}
 .vivo.anda>img:first-child{opacity:0}
-.pausa{position:absolute;right:9%;bottom:-8px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
-.pausa::before{content:"";position:absolute;inset:15px 16px;border:solid #2b2a27;border-width:0 4px}
-.pausa.quieta::before{inset:14px 14px 14px 17px;border:0;background:#2b2a27;clip-path:polygon(0 0,100% 50%,0 100%)}
 .gato path,.vuelta path{fill:none;stroke:var(--hilo);stroke-linecap:round}
 .gato path{stroke-width:10;stroke-dasharray:1;animation:hilo 1.6s .25s ease-out backwards}
 @keyframes hilo{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}

@@ -30,8 +30,7 @@ revelar.addEventListener('click', () => {
 });
 
 /* Gatos animados: video transparente; donde no se puede (Safari), imagen animada; si algo falla, queda el dibujo */
-const gatos = [...document.querySelectorAll('.vivo')], pausa = $('.pausa');
-let quietos = false;
+const gatos = [...document.querySelectorAll('.vivo')];
 const sinFondo = v => {
   const l = document.createElement('canvas'); l.width = l.height = 8;
   const x = l.getContext('2d'); x.drawImage(v, 0, 0, 8, 8, 0, 0, 8, 8);
@@ -43,7 +42,7 @@ const animar = g => {
     g.querySelector('.mueve')?.remove();
     const i = new Image(); i.className = 'mueve'; i.alt = ''; i.src = base + '.webp';
     g.imagen = i; g.append(i);
-    i.decode().then(() => g.classList.toggle('anda', !quietos), () => i.remove());
+    i.decode().then(() => g.classList.add('anda'), () => i.remove());
   };
   const v = document.createElement('video');
   v.className = 'mueve'; v.muted = v.loop = v.playsInline = true; v.setAttribute('aria-hidden', 'true');
@@ -52,19 +51,12 @@ const animar = g => {
   v.src = base + '.webm'; g.append(v); g.video = v;
 };
 const marcha = g => {
-  if (g.imagen) g.classList.toggle('anda', !quietos);
-  else if (g.video) g.visible && !quietos ? g.video.play().catch(() => {}) : g.video.pause();
+  if (g.video && !g.imagen) g.visible ? g.video.play().catch(() => {}) : g.video.pause();
 };
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) addEventListener('load', () => {
-  pausa.hidden = false;
-  pausa.addEventListener('click', () => {
-    quietos = pausa.classList.toggle('quieta');
-    const t = pausa.getAttribute('aria-label'); pausa.setAttribute('aria-label', pausa.dataset.otro); pausa.dataset.otro = t;
-    gatos.forEach(marcha);
-  });
   const ojo = new IntersectionObserver(e => e.forEach(({ target: g, isIntersecting: s }) => {
     g.visible = s;
-    if (s && !g.video && !quietos) animar(g);
+    if (s && !g.video) animar(g);
     marcha(g);
   }), { rootMargin: '80px' });
   gatos.forEach(g => ojo.observe(g));
