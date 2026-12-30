@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src https://formsubmit.co; base-uri 'none'; form-action https://formsubmit.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action https://script.google.com https://script.googleusercontent.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Tramante | Páginas web, aplicaciones y restauración de fotos en Punta Arenas</title>
 <meta name="description" content="Páginas web sencillas para locales, profesionales y emprendimientos, aplicaciones prácticas, restauración de fotografías antiguas y digitalización de negativos en Punta Arenas.">
@@ -155,8 +155,8 @@
   <div class="texto">
     <h2 id="t-contacto">Las buenas ideas empiezan conversando.</h2>
     <p>Cuéntanos qué tienes en mente. No necesitas tenerlo todo resuelto.</p>
-    <form id="formulario" action="https://formsubmit.co/5c151bd8d40243c734d809d1bd3f49e9" method="post" data-enviando="Enviando…" data-mal="No se pudo enviar. Inténtalo de nuevo en unos minutos." data-falta="Completa tu nombre, un correo válido y tu mensaje.">
-      <input type="hidden" name="_subject" value="Nuevo mensaje desde tramante.cl"><input type="hidden" name="_template" value="table">
+    <form id="formulario" action="https://script.google.com/macros/s/AKfycbz1oA4UqnBue1jkqgcTsiDfKVIC5s0uiTQEYSMKCrgNnLRcVesvnpQmaxo8xTTFT0Gs/exec" method="post" data-enviando="Enviando…" data-mal="No se pudo enviar. Inténtalo de nuevo en unos minutos." data-falta="Completa tu nombre, un correo válido y tu mensaje.">
+      <input type="hidden" name="Sitio" value="tramante.cl"><input type="hidden" name="Idioma" value="es">
       <fieldset><legend>¿Qué necesitas?</legend>
         <label><input type="radio" name="Tema" value="Página web" checked><span>Página web</span></label>
         <label><input type="radio" name="Tema" value="Aplicación"><span>Aplicación</span></label>
@@ -171,7 +171,7 @@
       <input class="trampa" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="aviso" role="alert" hidden></p>
       <button class="boton" type="submit">Enviar mensaje</button>
-      <p class="chico">Usamos tus datos solo para responderte. El mensaje se envía mediante FormSubmit.</p>
+      <p class="chico">Usamos tus datos solo para responderte. El mensaje se envía mediante Google.</p>
     </form>
     <p class="listo" role="status" tabindex="-1" hidden>Recibimos tu mensaje. Te responderemos al correo que escribiste.</p>
   </div>

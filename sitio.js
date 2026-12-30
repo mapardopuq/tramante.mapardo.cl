@@ -80,10 +80,7 @@ form.addEventListener('submit', async e => {
   boton.disabled = true; boton.textContent = form.dataset.enviando;
   try {
     const datos = Object.fromEntries(new FormData(form));
-    datos._captcha = 'false'; datos.Idioma = document.documentElement.lang;
-    const r = await fetch(form.action.replace('.co/', '.co/ajax/'), {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(datos)
-    });
+    const r = await fetch(form.action, { method: 'POST', body: JSON.stringify(datos) });
     const j = await r.json();
     if (!r.ok || String(j.success) !== 'true') throw 0;
     form.hidden = true;
