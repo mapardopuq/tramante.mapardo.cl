@@ -69,8 +69,11 @@
     const m = document.getElementById('mensaje');
     m.textContent = t; clearTimeout(reloj); reloj = setTimeout(() => { m.textContent = ''; }, 4000);
   }
+  const firma = () => h('footer', { class: 'firma' }, h('p', {}, '¿Tienes una idea para tu negocio? La convertimos en una app.'),
+    h('a', { href: 'https://tramante.cl/', target: '_blank', rel: 'noopener' }, 'Diseñada por Tramante'));
   function mostrar(...e) {
-    pantalla.replaceChildren(...e.flat().filter(Boolean));
+    pantalla.replaceChildren(...e.flat(2).filter(Boolean));
+    if (!pantalla.querySelector('form') || seccion === 'ajustes') pantalla.append(firma());
     document.querySelectorAll('#menu button').forEach(b => b.dataset.ir === seccion ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     window.scrollTo(0, 0);
     pantalla.focus({ preventScroll: true });
@@ -137,6 +140,7 @@
       r.cantidadDias ? h('dl', { class: 'datos' }, [
         ['Ganas por hora', r.porHora == null ? 'Faltan horas' : pesos(r.porHora)], ['Ganas por kilómetro', r.porKm == null ? 'Faltan km' : pesos(r.porKm)],
         ['Kilómetros', miles(r.km)], ['Viajes', miles(r.viajes)]].map(([a, b]) => h('div', {}, h('dt', {}, a), h('dd', {}, b)))) : null,
+      r.cantidadDias || r.otros || r.pagadoBomba ? [h('p'), h('button', { class: 'segundo', onclick: () => informe(titulo, p, r) }, 'Enviar informe en PDF')] : null,
       viejo ? h('div', { class: 'nota' }, h('p', {}, 'Tus datos están solo en este teléfono. Guarda una copia por si se pierde o se cambia.'), h('button', { class: 'segundo', onclick: respaldar }, 'Guardar copia')) : null
     );
   }
@@ -259,7 +263,7 @@
     mostrar(h('h1', {}, '¿Cuánto te queda de verdad?'),
       danado ? h('div', { class: 'nota' }, h('p', {}, 'Los datos guardados no se pudieron leer. Si tienes una copia, recupérala antes de seguir.')) : null,
       esIphone && !instalada ? h('div', { class: 'nota' }, h('p', {}, h('strong', {}, 'Primero instálala. '), 'Lo que anotes aquí en Safari no pasa a la app instalada.'),
-        h('ol', {}, h('li', {}, 'En Safari, toca el botón Compartir: el cuadrado con una flecha hacia arriba.'), h('li', {}, 'Elige «Agregar a pantalla de inicio».'), h('li', {}, 'Toca «Agregar» y abre la app desde su ícono.'))) : null,
+        h('ol', {}, h('li', {}, 'En Safari, toca Compartir: el cuadrado con una flecha hacia arriba. Si no lo ves, toca primero los tres puntos.'), h('li', {}, 'Baja en la lista y elige «Agregar a pantalla de inicio» o «Agregar a inicio».'), h('li', {}, 'Toca «Agregar» y abre la app desde su ícono.'))) : null,
       h('p', {}, 'Cuéntame de tu auto. Con esto se calcula la bencina y los gastos de cada día.'),
       formAjustes('Empezar', verResumen), h('p'), botonRecuperar());
   }
@@ -267,7 +271,7 @@
     seccion = 'ajustes';
     if (!datos.ajustes.listo) return verBienvenida();
     mostrar(h('h1', {}, 'Ajustes'), formAjustes('Guardar ajustes', verAjustes),
-      h('h2', {}, 'Tus datos'), h('p', { class: 'suave' }, 'Se guardan solo en este teléfono. Nadie más los ve. ' + (datos.ultimoRespaldo ? `Última copia: ${fechaLinda(datos.ultimoRespaldo)}.` : 'Aún no has guardado una copia.')),
+      h('h2', {}, 'Tus datos'), h('p', { class: 'suave' }, 'Se guardan solo en este teléfono. Nadie más los ve. El informe en PDF se envía desde Resumen. ' + (datos.ultimoRespaldo ? `Última copia: ${fechaLinda(datos.ultimoRespaldo)}.` : 'Aún no has guardado una copia.')),
       h('div', { class: 'acciones' }, h('button', { class: 'segundo', onclick: respaldar }, 'Guardar copia'), h('button', { class: 'segundo', onclick: planilla }, 'Enviar planilla')), botonRecuperar());
   }
 
@@ -288,6 +292,19 @@
     if (!await entregar(`ganancia-real-copia-${hoy()}.txt`, JSON.stringify(n), 'text/plain')) return;
     const m = copia(); m.ultimoRespaldo = hoy();
     if (guardar(m)) { avisar('Copia lista.'); seccion === 'ajustes' ? verAjustes() : verResumen(); }
+  }
+  function informe(titulo, p, r) {
+    const orden = l => l.filter(x => x.fecha >= p.desde && x.fecha <= p.hasta).sort((a, b) => a.fecha.localeCompare(b.fecha));
+    const dia = s => fechaLinda(s, { weekday: 'short', day: 'numeric', month: 'short' });
+    const nombre = tipo === 'mes' ? p.desde.slice(0, 7) : p.desde;
+    const largo = { day: 'numeric', month: 'long', year: 'numeric' };
+    const encabezado = tipo === 'mes' ? titulo[0].toUpperCase() + titulo.slice(1) : tipo === 'dia' ? fechaLinda(p.desde, largo) : `${fechaLinda(p.desde, { day: 'numeric', month: 'long' })} al ${fechaLinda(p.hasta, largo)}`;
+    const bytes = window.Pdf.informe({
+      titulo: encabezado, creado: fechaLinda(hoy(), largo), ejemplo: demo, r, pesos, miles, decimal,
+      dias: orden(datos.dias).map(d => ({ ...d, fecha: dia(d.fecha), bencina: C.bencinaDelDia(datos, d) })),
+      gastos: orden(datos.gastos).map(g => ({ ...g, fecha: dia(g.fecha), tipo: TIPOS[g.tipo] }))
+    });
+    entregar(`ganancia-real-${nombre}.pdf`, bytes, 'application/pdf');
   }
   function planilla() {
     // Evita que una nota se interprete como fórmula al abrirla en Excel
