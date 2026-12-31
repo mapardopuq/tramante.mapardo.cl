@@ -1,0 +1,87 @@
+:root{
+  color-scheme:light dark;
+  --fondo:#eef3f4;--hoja:#fff;--tinta:#10272f;--suave:#526870;--linea:#d0dbde;
+  --queda:#0b6e5f;--sobre:#fff;--bencina:#c46a00;--otros:#5a6fa8;--fijos:#8d9ba1;--impuesto:#a0527c;--mal:#b3261e;
+}
+@media(prefers-color-scheme:dark){:root{
+  --fondo:#0e1b20;--hoja:#172a31;--tinta:#e8f0f2;--suave:#a3b6bd;--linea:#2c434c;
+  --queda:#4fc9b2;--sobre:#06231e;--bencina:#f0a03c;--otros:#93a6e0;--fijos:#82949b;--impuesto:#d58bb2;--mal:#ff8f85;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+main{max-width:560px;margin:0 auto;padding:18px 18px calc(104px + env(safe-area-inset-bottom));outline:0}
+h1{font-size:1.55rem;line-height:1.2;margin:4px 0 14px;letter-spacing:-.01em}
+h2{font-size:1.1rem;margin:30px 0 8px}
+p{margin:0 0 12px}
+.suave{color:var(--suave);font-size:.94rem}
+button,input,select{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:12px;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{opacity:.7}
+:focus-visible{outline:3px solid var(--otros);outline-offset:2px}
+.demo{margin:0;padding:8px 16px;background:var(--tinta);color:var(--fondo);text-align:center;font-size:.9rem}
+
+.tramos{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--linea);border-radius:14px;padding:3px;background:var(--hoja)}
+.tramos button{min-height:44px;border-radius:11px}
+.tramos [aria-pressed=true]{background:var(--tinta);color:var(--fondo);font-weight:600}
+.fechas{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;margin:8px 0}
+.fechas button{font-size:1.6rem;line-height:1}
+.fechas button:disabled{opacity:.25}
+
+.queda{margin:10px 0 18px}
+.queda p{margin:0}
+.queda .monto{font-size:clamp(2.7rem,14.5vw,4rem);font-weight:750;line-height:1.08;letter-spacing:-.035em;color:var(--queda);font-variant-numeric:tabular-nums}
+.queda .monto.menos{color:var(--mal)}
+.barra{display:flex;gap:2px;height:30px;border-radius:9px;overflow:hidden;margin:0 0 8px}
+.barra i{display:block;min-width:2px}
+.c-queda{background:var(--queda)}.c-bencina{background:var(--bencina)}.c-otros{background:var(--otros)}.c-fijos{background:var(--fijos)}.c-impuesto{background:var(--impuesto)}
+.cuenta{margin:18px 0 0;padding:0;list-style:none}
+.cuenta li{display:grid;grid-template-columns:14px 1fr auto;gap:0 10px;align-items:baseline;padding:11px 0;border-top:1px solid var(--linea)}
+.cuenta b,.fila b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cuenta small{grid-column:2/-1;color:var(--suave);font-size:.88rem}
+.punto{width:12px;height:12px;border-radius:3px}
+.cuenta .total{border-top:2px solid var(--tinta);font-weight:700}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:22px 0 0}
+.datos dt{color:var(--suave);font-size:.9rem}
+.datos dd{margin:0;font-size:1.25rem;font-weight:650;font-variant-numeric:tabular-nums}
+.acciones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.principal,.segundo{width:100%;min-height:54px;font-weight:650;padding:8px 14px}
+.principal{background:var(--queda);color:var(--sobre)}
+.segundo{border:1.5px solid var(--tinta)}
+.borrar{width:100%;color:var(--mal);margin-top:8px}
+.nota{border-radius:12px;background:var(--hoja);border:1px solid var(--linea);padding:14px 16px;margin:16px 0}
+.nota p:last-child,.nota ol:last-child{margin-bottom:0}
+.nota ol{padding-left:22px;margin:0 0 12px}
+.nota li{margin:4px 0}
+
+.fila{display:grid;grid-template-columns:1fr auto;gap:0 12px;width:100%;text-align:left;border-top:1px solid var(--linea);border-radius:0;padding:11px 0}
+.fila small{color:var(--suave);font-size:.88rem}
+.fila small:last-child{text-align:right}
+
+label,.campo{display:block;margin:0 0 16px}
+label>span{display:block;font-weight:600;margin-bottom:5px}
+label>small{display:block;color:var(--suave);margin-top:5px;font-size:.88rem;line-height:1.35}
+input,select{width:100%;min-width:0;min-height:52px;padding:10px 14px;border:1.5px solid var(--linea);border-radius:12px;background:var(--hoja);font-size:1.12rem;-webkit-appearance:none;appearance:none}
+input[type=date]{text-align:left}
+input::-webkit-date-and-time-value{text-align:left}
+input[aria-invalid=true]{border-color:var(--mal)}
+.grande input{font-size:1.7rem;font-weight:650;min-height:66px}
+.casilla{display:flex;gap:12px;align-items:center;min-height:48px}
+.casilla input{width:26px;height:26px;min-height:0;flex:none;padding:0;-webkit-appearance:auto;appearance:auto;accent-color:var(--queda)}
+.casilla span{margin:0;font-weight:400}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.fijo{display:grid;grid-template-columns:1.3fr 1fr 48px;gap:8px;align-items:center;margin-bottom:12px}
+.fijo select{grid-column:1/3}
+.fijo button{grid-row:1/3;grid-column:3;color:var(--mal);font-size:1.4rem}
+.error{color:var(--mal);font-weight:600}
+.volver{padding:0 10px 0 0;color:var(--suave)}
+
+nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--hoja);border-top:1px solid var(--linea);padding:4px 8px calc(4px + env(safe-area-inset-bottom))}
+nav [aria-current=page]{font-weight:700;color:var(--queda);box-shadow:inset 0 3px var(--queda);border-radius:0}
+#mensaje{position:fixed;left:18px;right:18px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:524px;margin:auto;background:var(--tinta);color:var(--fondo);border-radius:12px;padding:13px 16px}
+#mensaje:empty{display:none}
+select{padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%237b9098' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+::placeholder{color:var(--suave);opacity:1}
+main:focus-visible{outline:0}

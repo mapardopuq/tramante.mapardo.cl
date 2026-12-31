@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<title>Ganancia Real</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ganancia Real">
+<meta name="theme-color" content="#eef3f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1b20" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p id="aviso-demo" class="demo" hidden>Datos de ejemplo. Nada de lo que hagas aquí se guarda.</p>
+<main id="pantalla" tabindex="-1"></main>
+<nav id="menu" aria-label="Secciones">
+  <button data-ir="resumen">Resumen</button>
+  <button data-ir="registros">Registros</button>
+  <button data-ir="ajustes">Ajustes</button>
+</nav>
+<div id="mensaje" role="status"></div>
+<noscript>Esta aplicación necesita JavaScript.</noscript>
+<script src="calculo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
