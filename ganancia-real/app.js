@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  const VERSION = '1.2', FECHA_VERSION = '30-12-2026'; // Subir junto con VERSION de sw.js
   const C = window.Calculo, CLAVE = 'ganancia-real-v1';
   const demo = new URLSearchParams(location.search).has('demo');
   const instalada = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
@@ -70,7 +71,7 @@
     m.textContent = t; clearTimeout(reloj); reloj = setTimeout(() => { m.textContent = ''; }, 4000);
   }
   const firma = () => h('footer', { class: 'firma' }, h('p', {}, '¿Tienes una idea para tu negocio? La convertimos en una app.'),
-    h('a', { href: 'https://tramante.cl/', target: '_blank', rel: 'noopener' }, 'Diseñada por Tramante'));
+    h('a', { href: 'https://tramante.cl/', target: '_blank', rel: 'noopener' }, 'Diseñada por Tramante'), h('p', { class: 'version' }, `Versión ${VERSION} · ${FECHA_VERSION}`));
   function mostrar(...e) {
     pantalla.replaceChildren(...e.flat(2).filter(Boolean));
     if (!pantalla.querySelector('form') || seccion === 'ajustes') pantalla.append(firma());
@@ -341,6 +342,20 @@
     if (!pantalla.querySelector('form')) { ref = hoy(); volver(); }
   });
   verResumen();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) {
+    const habia = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register('sw.js').then(r => {
+      const vistos = new Set();
+      const seguir = () => {
+        // La descarga pudo empezar, o incluso terminar, antes de llegar aquí
+        const n = r.installing || r.waiting || r.active;
+        if (!habia || !n || n === navigator.serviceWorker.controller || vistos.has(n)) return;
+        vistos.add(n);
+        const listo = () => { if (n.state === 'activated') avisar('Hay una versión nueva. Cierra la app y vuelve a abrirla.'); };
+        n.addEventListener('statechange', listo); listo();
+      };
+      r.addEventListener('updatefound', seguir); seguir();
+    }).catch(() => {});
+  }
   if (!demo && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 })();
